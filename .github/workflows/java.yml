@@ -1,0 +1,31 @@
+
+name: Kontrola Java i SQLite
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  kontrola:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pobranie repozytorium
+        uses: actions/checkout@v4
+
+      - name: Instalacja Javy 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Kompilacja
+        run: javac -cp "lib/*" -d out src/*.java
+
+      - name: Utworzenie bazy
+        run: java -cp "lib/*:out" ZaladujDane z5.db dane/klienci.csv dane/transakcje_2026-10.csv
+
+      - name: Kontrola bazy
+        run: java -cp "lib/*:out" Kontrola z5.db
