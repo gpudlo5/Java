@@ -1,0 +1,66 @@
+id;nazwisko;dzial;umowa;brutto;data_urodzenia
+P6640;Piotrowska Ewa;Magazyn;uz;7529.04;1977-08-01
+P8400;Zieliński Jan;Biuro;UoP;506303;1965-07-07
+P1804;Wiśniewska Anna;Sprzedaz;UoP;7183.24;1989-08-07
+P2873;Grabowski Paweł;Sprzedaz;UoP;9579.27;1992-08-23
+P4147;Król Anna;Magazyn;UoP;8964.21;1973-03-17
+P1177;Zieliński Piotr;Biuro;UoD;593723;1979-10-05
+P1091;Kozłowska Anna;Transport;UOP;6602.79;1970-09-11
+P7270;Król Paweł;IT;uop;5759.39;15.12.2005
+P1240;Grabowski Jan;Sprzedaz;umowa o pracę;4980.45;1969-05-16
+P8222;Wójcik Piotr;Biuro;umowa o pracę;1110764;25.05.1981
+P1507;Szymański Paweł;Biuro;uop;620787;1968-02-14
+P7501;Wójcik Jan;Biuro;UoP;2180004;12.08.1976
+P3765;Zieliński Piotr;Magazyn;UoP;5636.29;2000-01-31
+P4936;Jankowski Marek;Magazyn;UOP;7559.17;12.07.1981
+P6605;Lewandowska Zofia;Transport;UoP;21001.16;18.03.1988
+P9707;Jankowski Joanna;Magazyn;uop;8155.72;1970-06-08
+P4121;Lewandowska Agata;Biuro;UoP;641551;06.12.1977
+P2425;Kowalski Agata;Transport;UZ;8596.45;11.01.1998
+P5553;Wiśniewska Maria;Sprzedaz;UoP;21671.54;1975-10-05
+P3048;Szymański Anna;Magazyn;UoP;21609.86;1985-11-14
+P7842;Grabowski Ewa;Sprzedaz;uop;5855.47;2026-03-01
+P1835;Lewandowska Agata;IT;UoP;6656.44;1981-07-21
+P7890;Kwiatkowski Ewa;Biuro;UoP;1352366;1978-04-04
+P6308;Krawczyk Paweł;Sprzedaz;UoP;5421.52;10.11.2003
+P6906;Wiśniewska Anna;Biuro;UoP;595080;1971-06-10
+P4589;Grabowski Zofia;Magazyn;umowa o pracę;16107.00;1998-02-03
+P5355;Woźniak Ewa;Transport;UOP;10529.73;03.04.1990
+P2823;Dąbrowski Paweł;Biuro;UOP;876079;11.06.1998
+P1749;Dąbrowski Paweł;Magazyn;UOP;10420.31;1963-11-16
+P4392;Król Tomasz;Magazyn;UoP;20151.01;28.12.1999
+P2606;Wiśniewska Anna;Magazyn;UoP;0.00;1966-09-22
+P2042;Kwiatkowski Tomasz;IT;UOP;21466.26;1991-07-01
+P7927;Kowalski Ewa;Transport;UoP;5008.72;1965-09-17
+P9697;Jankowski Marek;IT;UoP;5471.51;1988-09-07
+P7638;Woźniak Zofia;IT;uop;8201.90;1964-09-23
+P9058;Kowalski Maria;Magazyn;UoP;9853.65;1971-04-12
+P4265;Wójcik Jan;Transport;UoP;19186.60;1982-08-15
+P3821;Woźniak Ewa;Magazyn;uop;6991.18;1992-07-07
+P3003;Szymański Anna;Transport;UoP;21913.41;02.03.2003
+P7456;Krawczyk Zofia;Sprzedaz;UZ;2112.25;1970-06-12
+P3947;Kowalski Maria;IT;UoP;7187.52;1994-06-16
+P6044;Dąbrowski Zofia;IT;uop;12119.54;1990-02-15
+P4867;Michalska Joanna;Magazyn;UoP;14365.08;1996-11-05
+P2004;Nowak Ewa;Transport;UoP;6480.49;23.10.1965
+P6270;Piotrowska Tomasz;Sprzedaz;UoP;12252.37;1987-10-22
+P8047;Lewandowska Jan;Magazyn;UoP;9518.08;22.07.1976
+P8294;Dąbrowski Piotr;IT;uop;19305.10;1996-03-12
+P8289;Wójcik Anna;Magazyn;UoP;19863.29;1963-03-28
+P8643;Kamiński Marek;Sprzedaz;UoP;9492.66;2000-02-01
+P4706;Nowak Marek;Sprzedaz;UoP;20565.51;22.09.1964
+P1273;Krawczyk Jan;IT;uop;9222.87;2000-02-01
+P5353;Mazur Adam;Transport;umowa o pracę;16304.17;1993-07-09
+P9329;Wiśniewska Adam;Magazyn;Zlecenie;5506.30;1962-10-02
+P4128;Pawłowski Piotr;Sprzedaz;Zlecenie;4368.42;2000-02-01
+P8777;Kwiatkowski Piotr;Biuro;UZ;706955;2000-01-31
+P3926;Król Maria;Transport;UoP;12292.77;11.11.1964
+P5115;Król Jan;Biuro;UZ;214921;22.05.1978
+P6627;Kwiatkowski Jan;Biuro;UZ;762559;10.04.1989
+P3167;Wójcik Piotr;Magazyn;UoP;6523.79;15.09.1979
+P2451;Krawczyk Zofia;Sprzedaz;UoP;9738.05;1986-01-08
+P7396;Pawłowski Adam;IT;UoP;15012.70;1970-08-09
+P3874;Wójcik Tomasz;Transport;umowa o pracę;20664.31;2000-10-27
+P9311;Król Ewa;Transport;umowa o pracę;8264.31;17.05.1965
+P2479;Dąbrowski Anna;IT;UZ;7923.64;1969-07-17
+P7458;Dąbrowski Maria;Magazyn;uop;19898.44;1969-09-14

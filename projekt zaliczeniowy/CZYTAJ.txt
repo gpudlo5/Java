@@ -1,0 +1,5 @@
+Skopiuj do swojego repozytorium (utworzonego z szablonu java-projekt-szablon):
+  - katalog dane/ (bez zmian),
+  - TEMAT.md i projekt.properties do głównego katalogu,
+  - pliki z src_startowe/ do katalogu src/.
+Potem: javac -d out src/*.java  oraz  java SprawdzRepo.java
