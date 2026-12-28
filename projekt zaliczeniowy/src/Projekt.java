@@ -18,7 +18,18 @@ public class Projekt {
 
         List<String> wynik = new ArrayList<>();        // wiersze pliku wynik.csv (bez nagłówka)
         List<String> odrzucone = new ArrayList<>();    // wiersze "id;powod"
-        // TODO: czyszczenie danych, reguły odrzucenia, obliczenia z użyciem metod z Reguly.java
+        
+        
+        for (String[] p : pracownicy) {
+            String id = p[0].trim();
+            String umowa = ujednolicUmowe(p[3]);
+
+            if (umowa == null) {
+                odrzucone.add(id + ";umowa");
+                continue;
+            }
+        }
+
 
         Csv.zapisz(wyniki + "/wynik.csv", "id;skladki;zdrowotna;zaliczka;netto;koszt_pracodawcy", wynik);
         Csv.zapisz(wyniki + "/odrzucone.csv", "id;powod", odrzucone);
@@ -34,4 +45,15 @@ public class Projekt {
         podsumowanie.add("dzial_max_koszt=" + 0);   // TODO: dział z najwyższym kosztem pracodawcy
         Csv.zapisz(wyniki + "/podsumowanie.txt", "# podsumowanie", podsumowanie);
     }
+
+
+
+    static String ujednolicUmowe(String tekst) {
+        String t = tekst.trim().toLowerCase();
+        if (t.equals("uop") || t.equals("umowa o pracę")) return "UoP";
+        if (t.equals("uz") || t.equals("zlecenie")) return "UZ";
+        return null;
+    }
+
+
 }
