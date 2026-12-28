@@ -1,5 +1,11 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * T09. Lista płac: ile kosztuje zespół i ile dostanie każdy pracownik?
@@ -20,29 +26,95 @@ public class Projekt {
         List<String> odrzucone = new ArrayList<>();    // wiersze "id;powod"
         
         
+
+        Set<String> widzianeId = new HashSet<>();
+
+        double sumaBrutto = 0;
+        double sumaNetto = 0;
+        double sumaZaliczek = 0;
+        double kosztRazem = 0;
+        int ulgaMlodych = 0;
+        Map<String, Double> kosztDzialow = new HashMap<>();
+
         for (String[] p : pracownicy) {
             String id = p[0].trim();
             String umowa = ujednolicUmowe(p[3]);
+            String nazwisko = p[1].trim().toLowerCase();
+
+            if (id.toLowerCase().contains("test") || nazwisko.contains("test")) {
+                continue;}
+            if (!widzianeId.add(id)) {
+                continue;}
 
             if (umowa == null) {
                 odrzucone.add(id + ";umowa");
                 continue;
             }
+
+            double brutto = przeczytajBrutto(p[4]);
+
+            if (brutto <= 0) {
+                odrzucone.add(id + ";brutto");
+                continue;
+            }
+
+            LocalDate urodzony = przeczytajDate(p[5]);
+
+            if (urodzony.isAfter(LocalDate.of(2011, 1, 31))) {
+                odrzucone.add(id + ";data");
+                continue;
+            }
+
+
+            // ulga: urodzeni po 31.01.2000 nie płacą zaliczki
+            boolean ponizej26 = urodzony.isAfter(LocalDate.of(2000, 1, 31));
+
+            double skladki = Reguly.skladkiSpoleczne(brutto, umowa);
+            double zdrowotna = Reguly.zdrowotna(brutto, skladki);
+            double zaliczka = Reguly.zaliczkaPit(brutto, skladki, umowa, ponizej26);
+            double netto = Csv.grosze(brutto - skladki - zdrowotna - zaliczka);
+            double koszt = Reguly.kosztPracodawcy(brutto);
+
+            wynik.add(id + ";" + Csv.kwota(skladki) + ";" + Csv.kwota(zdrowotna) + ";"
+                + Csv.kwota(zaliczka) + ";" + Csv.kwota(netto) + ";" + Csv.kwota(koszt));
+
+                
+            sumaBrutto += brutto;
+            sumaNetto += netto;
+            sumaZaliczek += zaliczka;
+            kosztRazem += koszt;
+            if (ponizej26) {
+                ulgaMlodych++;
+            }
+            String dzial = p[2].trim();
+            kosztDzialow.put(dzial, kosztDzialow.getOrDefault(dzial, 0.0) + koszt);
+        
         }
+
+        String dzialMax = "";
+        double kosztMax = 0;
+        for (String d : kosztDzialow.keySet()) {
+            if (kosztDzialow.get(d) > kosztMax) {
+                kosztMax = kosztDzialow.get(d);
+                dzialMax = d;
+            }
+        }
+
+
 
 
         Csv.zapisz(wyniki + "/wynik.csv", "id;skladki;zdrowotna;zaliczka;netto;koszt_pracodawcy", wynik);
         Csv.zapisz(wyniki + "/odrzucone.csv", "id;powod", odrzucone);
 
         List<String> podsumowanie = new ArrayList<>();
-        podsumowanie.add("liczba_pracownikow=" + 0);   // TODO: pracownicy w wyniku
-        podsumowanie.add("odrzuceni=" + 0);   // TODO: wiersze odrzucone
-        podsumowanie.add("suma_brutto=" + 0);   // TODO: suma brutto [zł]
-        podsumowanie.add("suma_netto=" + 0);   // TODO: suma netto [zł]
-        podsumowanie.add("suma_zaliczek=" + 0);   // TODO: suma zaliczek PIT [zł]
-        podsumowanie.add("koszt_razem=" + 0);   // TODO: koszt pracodawcy razem [zł]
-        podsumowanie.add("ulga_mlodych=" + 0);   // TODO: liczba osób z ulgą dla młodych
-        podsumowanie.add("dzial_max_koszt=" + 0);   // TODO: dział z najwyższym kosztem pracodawcy
+        podsumowanie.add("liczba_pracownikow=" + wynik.size());
+        podsumowanie.add("odrzuceni=" + odrzucone.size());
+        podsumowanie.add("suma_brutto=" + Csv.kwota(sumaBrutto));
+        podsumowanie.add("suma_netto=" + Csv.kwota(sumaNetto));
+        podsumowanie.add("suma_zaliczek=" + Csv.kwota(sumaZaliczek));
+        podsumowanie.add("koszt_razem=" + Csv.kwota(kosztRazem));
+        podsumowanie.add("ulga_mlodych=" + ulgaMlodych);
+        podsumowanie.add("dzial_max_koszt=" + dzialMax);
         Csv.zapisz(wyniki + "/podsumowanie.txt", "# podsumowanie", podsumowanie);
     }
 
@@ -53,6 +125,22 @@ public class Projekt {
         if (t.equals("uop") || t.equals("umowa o pracę")) return "UoP";
         if (t.equals("uz") || t.equals("zlecenie")) return "UZ";
         return null;
+    }
+
+    static double przeczytajBrutto(String tekst) {
+        String t = tekst.trim();
+        double kwota = Double.parseDouble(t);
+        if (!t.contains(".")) {
+            kwota = kwota / 100;}
+        return kwota;
+        }
+
+    static LocalDate przeczytajDate(String tekst) {
+        String t = tekst.trim();
+        if (t.contains(".")) {
+            return LocalDate.parse(t, DateTimeFormatter.ofPattern("dd.MM.yyyy"));
+        }
+        return LocalDate.parse(t);
     }
 
 
