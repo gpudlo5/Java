@@ -1,16 +1,5 @@
 # Rachunek ręczny: próbka z dane/probka_reczna.csv
 
-Dla każdego z 6 identyfikatorów: co jest w pliku (dosłownie), co z tym zrobił program i dlaczego, wynik policzony ręcznie,
-wynik programu, czy się zgadzają. Część identyfikatorów dotyczy wierszy z problemami w danych.
-
-## (identyfikator)
-- W pliku: …
-- Co zrobił program i dlaczego: …
-- Rachunek ręczny: …
-- Wynik programu: …
-- Zgodne: tak / nie (jeśli nie: dlaczego)
-
-
 
 ## P9070
 - W pliku: P9707; Jankowski Joanna; Magazyn; uop; 8155.72; 1970-06-08
