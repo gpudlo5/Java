@@ -52,23 +52,19 @@ public class Projekt {
             }
 
             double brutto = przeczytajBrutto(p[4]);
-
             if (brutto <= 0) {
                 odrzucone.add(id + ";brutto");
                 continue;
             }
 
             LocalDate urodzony = przeczytajDate(p[5]);
-
-            if (urodzony.isAfter(LocalDate.of(2011, 1, 31))) {
+            if (zaMlody(urodzony)) {
                 odrzucone.add(id + ";data");
                 continue;
             }
 
-
             // ulga: urodzeni po 31.01.2000 nie płacą zaliczki
-            boolean ponizej26 = urodzony.isAfter(LocalDate.of(2000, 1, 31));
-
+            boolean ponizej26 = maUlge(urodzony);
             double skladki = Reguly.skladkiSpoleczne(brutto, umowa);
             double zdrowotna = Reguly.zdrowotna(brutto, skladki);
             double zaliczka = Reguly.zaliczkaPit(brutto, skladki, umowa, ponizej26);
@@ -141,6 +137,14 @@ public class Projekt {
             return LocalDate.parse(t, DateTimeFormatter.ofPattern("dd.MM.yyyy"));
         }
         return LocalDate.parse(t);
+    }
+
+    static boolean maUlge(LocalDate urodzony) {
+        return urodzony.isAfter(LocalDate.of(2000, 1, 31));
+    }
+
+    static boolean zaMlody(LocalDate urodzony) {
+        return urodzony.isAfter(LocalDate.of(2011, 1, 31));
     }
 
 
