@@ -1,9 +1,0 @@
-# podsumowanie
-liczba_pracownikow=62
-odrzuceni=3
-suma_brutto=676863.17
-suma_netto=486947.33
-suma_zaliczek=45731.00
-koszt_razem=815484.74
-ulga_mlodych=7
-dzial_max_koszt=Magazyn
