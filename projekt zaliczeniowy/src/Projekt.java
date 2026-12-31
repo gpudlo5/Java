@@ -39,10 +39,10 @@ public class Projekt {
         for (String[] p : pracownicy) {
             String id = p[0].trim();
             String umowa = ujednolicUmowe(p[3]);
-            String nazwisko = p[1].trim().toLowerCase();
 
-            if (id.toLowerCase().contains("test") || nazwisko.contains("test")) {
-                continue;}
+            if (id.toLowerCase().contains("test")) {
+                continue;
+            }
             if (!widzianeId.add(id)) {
                 continue;}
 
